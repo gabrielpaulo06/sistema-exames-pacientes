@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/* Tema escuro ligado pela classe .dark no <html> (ver lib/tema.js). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Cores do sistema = variáveis CSS. As telas usam só os nomes (bg-superficie, text-texto-suave, bg-primaria...);
+ * o tema escuro troca os valores aqui, então nenhuma tela precisa de "dark:" nem de cor fixa.
+ */
+:root {
+  --fundo: #f2f8f7;
+  --superficie: #ffffff;
+  --superficie-2: #eaf4f2;
+  --borda: #c8dcd7;
+  --borda-campo: #658880;
+  --texto: #112c2a;
+  --texto-suave: #465f5b;
+  --primaria: #0f766e;
+  --primaria-hover: #0b5f59;
+  --primaria-suave: #dcf4ee;
+  --primaria-contraste: #ffffff;
+  --info: #2563eb;
+  --info-suave: #eff6ff;
+  --sucesso: #15803d;
+  --sucesso-suave: #f0fdf4;
+  --aviso: #b45309;
+  --aviso-suave: #fffbeb;
+  --perigo: #dc2626;
+  --perigo-texto: #c52222;
+  --perigo-hover: #b91c1c;
+  --perigo-contraste: #ffffff;
+  --perigo-suave: #fef2f2;
+  --sombra: 0 1px 2px rgb(17 44 42 / 0.05), 0 1px 3px rgb(17 44 42 / 0.06);
+  color-scheme: light;
+}
+
+.dark {
+  --fundo: #0b1918;
+  --superficie: #112422;
+  --superficie-2: #19332f;
+  --borda: #2f4b46;
+  --borda-campo: #668b83;
+  --texto: #e7f4f1;
+  --texto-suave: #a9c3be;
+  --primaria: #55d6be;
+  --primaria-hover: #7de9d4;
+  --primaria-suave: #153e37;
+  --primaria-contraste: #09201c;
+  --info: #60a5fa;
+  --info-suave: rgb(96 165 250 / 0.14);
+  --sucesso: #4ade80;
+  --sucesso-suave: rgb(74 222 128 / 0.12);
+  --aviso: #fbbf24;
+  --aviso-suave: rgb(251 191 36 / 0.12);
+  --perigo: #f87171;
+  --perigo-texto: var(--perigo);
+  --perigo-hover: #fca5a5;
+  --perigo-contraste: #291414;
+  --perigo-suave: rgb(248 113 113 / 0.14);
+  --sombra: 0 1px 2px rgb(0 0 0 / 0.4);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-fundo: var(--fundo);
+  --color-superficie: var(--superficie);
+  --color-superficie-2: var(--superficie-2);
+  --color-borda: var(--borda);
+  --color-borda-campo: var(--borda-campo);
+  --color-texto: var(--texto);
+  --color-texto-suave: var(--texto-suave);
+  --color-primaria: var(--primaria);
+  --color-primaria-hover: var(--primaria-hover);
+  --color-primaria-suave: var(--primaria-suave);
+  --color-primaria-contraste: var(--primaria-contraste);
+  --color-info: var(--info);
+  --color-info-suave: var(--info-suave);
+  --color-sucesso: var(--sucesso);
+  --color-sucesso-suave: var(--sucesso-suave);
+  --color-aviso: var(--aviso);
+  --color-aviso-suave: var(--aviso-suave);
+  --color-perigo: var(--perigo-texto);
+  --color-perigo-fundo: var(--perigo);
+  --color-perigo-hover: var(--perigo-hover);
+  --color-perigo-contraste: var(--perigo-contraste);
+  --color-perigo-suave: var(--perigo-suave);
+  --shadow-cartao: var(--sombra);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@theme {
+  --animate-entrar: entrar 0.18s ease-out;
+  @keyframes entrar {
+    from { opacity: 0; transform: translateY(8px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  html, body, #root { min-height: 100dvh; }
+  :focus-visible {
+    outline: 2px solid var(--primaria);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background-color: var(--primaria);
+    color: var(--primaria-contraste);
+  }
+  body {
+    background-color: var(--fundo);
+    color: var(--texto);
+    -webkit-font-smoothing: antialiased;
+  }
+}

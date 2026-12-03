@@ -1,0 +1,53 @@
+# Dependências e build
+node_modules/
+dist/
+.vite/
+.npm-cache/
+coverage/
+
+# Documentação interna
+/AGENTS.md
+/HARNESS.md
+/docs/relatorios/
+/docs/backlog.md
+/docs/roadmap.md
+/docs/decisoes.md
+/docs/modulos/_modelo.md
+
+# Segredos e configurações locais
+.env
+.env.*
+!/backend/.env.example
+!/frontend/.env.example
+.npmrc
+.netrc
+_netrc
+.aws/
+.ssh/
+.codex/
+.agents/
+*.key
+*.pem
+*.p12
+*.pfx
+docs/infra/
+
+# Arquivos locais de pacientes e cópias do banco
+uploads/
+backups/
+dumps/
+*.pdf
+*.dump
+*.sql
+!/database/migrations/*.sql
+*.sql.gz
+*.bak
+
+# Sistema / Google Drive
+desktop.ini
+Thumbs.db
+.DS_Store
+
+# Logs
+npm-debug.log*
+*.log
