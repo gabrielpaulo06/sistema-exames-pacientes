@@ -26,11 +26,11 @@ A aplicação web full stack permite que administradores gerenciem pacientes e e
 
 As capturas abaixo utilizam exclusivamente dados fictícios.
 
-### Autenticação
+### Autenticação — Tema escuro
 
 ![Tela de login em tema escuro](docs/images/login.webp)
 
-### Administração
+### Administração — Tema claro
 
 ![Gerenciamento de pacientes](docs/images/pacientes.webp)
 
@@ -40,7 +40,7 @@ As capturas abaixo utilizam exclusivamente dados fictícios.
 
 ![Detalhes de um exame e gerenciamento de anexos pelo administrador](docs/images/exame-admin.webp)
 
-### Área do paciente
+### Área do paciente — Tema claro
 
 ![Detalhes do exame e download do PDF pelo paciente](docs/images/exame-paciente.webp)
 
